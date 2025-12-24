@@ -1,0 +1,8 @@
+# Oh My Zsh 配置
+export ZSH="/root/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+
+# 插件（只保留通用的）
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+
+source $ZSH/oh-my-zsh.sh

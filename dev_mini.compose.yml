@@ -1,0 +1,15 @@
+services:
+  dev_mini:
+    image: dev_mini
+    stdin_open: true
+    tty: true
+    network_mode: host
+    working_dir: /work/${PWD_NAME}_docker
+    entrypoint: /bin/zsh
+    volumes:
+      - ${PWD}:/work/${PWD_NAME}_docker
+      - ${HOME}/.ssh:/root/.ssh
+      - ${HOME}/.zshrc:/root/.zshrc
+      - ${HOME}/.zsh_history:/root/.zsh_history
+      - ${HOME}/.oh-my-zsh:/root/.oh-my-zsh
+      - ${HOME}/.gitconfig:/root/.gitconfig

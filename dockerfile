@@ -6,10 +6,6 @@ LABEL maintainer="qinyuhangxiaoxiang@gmail.com"
 #    sed -i 's/security.debian.org/archive.debian.org/g' /etc/apt/sources.list && \
 #    sed -i '/stretch-updates/d' /etc/apt/sources.list
 
-ARG USERNAME=node
-RUN echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
-    && chmod 0440 /etc/sudoers.d/$USERNAME
-
 # 安装 zsh 和必要工具
 RUN apt-get update && apt-get install -y \
     zsh \
@@ -22,6 +18,11 @@ RUN apt-get update && apt-get install -y \
     ca-certificates \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
+
+ARG USERNAME=node
+RUN echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
+    && chmod 0440 /etc/sudoers.d/$USERNAME
+
 RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended \
  && git clone https://github.com/zsh-users/zsh-autosuggestions \
     ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions \

@@ -1,4 +1,4 @@
-FROM node:12
+FROM node:12-bullseye
 LABEL maintainer="qinyuhangxiaoxiang@gmail.com"
 
 # 使用 Debian 归档源（Stretch 已过期）
